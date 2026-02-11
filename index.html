@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Wishes - Just For You</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Fredoka+One&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --pink-soft: #ff9aa2;
+        --pink-bg: #ffe4e6;
+        --cream: #fffcf2;
+        --text-dark: #5c3d2e;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: var(--cream);
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* --- HALAMAN 1: FORM --- */
+      #form-section {
+        width: 90%;
+        max-width: 400px;
+        background-color: var(--pink-soft);
+        padding: 30px 20px;
+        border-radius: 40px;
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: all 0.6s ease;
+        position: relative;
+      }
+
+      .header-form {
+        font-family: "Cherry Bomb One", cursive;
+        color: var(--text-dark);
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 25px;
+      }
+
+      .input-group {
+        text-align: left;
+        margin-bottom: 15px;
+      }
+
+      .input-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 20px;
+        border: none;
+        background-color: white;
+        outline: none;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      .birth-row {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr 1fr;
+        gap: 8px;
+      }
+
+      .file-custom {
+        background: white;
+        border-radius: 20px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 15px;
+        margin-top: 20px;
+        background-color: #b36e74;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        font-family: "Fredoka One", cursive;
+        cursor: pointer;
+        transition: transform 0.2s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-submit:active {
+        transform: scale(0.95);
+      }
+
+      /* --- HALAMAN 2: UCAPAN --- */
+      #wish-section {
+        display: none;
+        width: 95%;
+        max-width: 900px;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 20px;
+        padding: 20px;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .card-left {
+        background-color: var(--pink-soft);
+        border-radius: 35px;
+        padding: 30px 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow);
+      }
+
+      .card-left h2 {
+        font-family: "Cherry Bomb One", cursive;
+        color: var(--text-dark);
+        margin-bottom: 20px;
+        font-size: 2rem;
+        line-height: 1.2;
+      }
+
+      .inner-cream-card {
+        background-color: var(--cream);
+        border-radius: 25px;
+        padding: 25px 15px;
+        flex-grow: 1;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: #444;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .card-right {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .photo-header {
+        font-family: "Cherry Bomb One", cursive;
+        font-size: 2rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .photo-box {
+        background-color: var(--pink-soft);
+        border-radius: 35px;
+        width: 100%;
+        height: 100%;
+        min-height: 400px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      #display-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* --- ANIMASI --- */
+      .fade-in-text {
+        animation: slideUp 1s ease forwards;
+        opacity: 0;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 100;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        #wish-section {
+          grid-template-columns: 1fr;
+        }
+        .photo-box {
+          min-height: 300px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <section id="form-section">
+      <div class="header-form">🎂 Birthday Wishes<br />Just For You</div>
+
+      <div class="input-group">
+        <label>🎂 Nama yang ulang tahun</label>
+        <input type="text" id="targetName" placeholder="Tulis nama panggilan" />
+      </div>
+
+      <div class="input-group">
+        <label>📅 Tanggal Lahir</label>
+        <div class="birth-row">
+          <select id="dobDay"></select>
+          <select id="dobMonth">
+            <option value="0">Januari</option>
+            <option value="1">Februari</option>
+            <option value="2">Maret</option>
+            <option value="3">April</option>
+            <option value="4">Mei</option>
+            <option value="5">Juni</option>
+            <option value="6">Juli</option>
+            <option value="7">Agustus</option>
+            <option value="8">September</option>
+            <option value="9">Oktober</option>
+            <option value="10">November</option>
+            <option value="11">Desember</option>
+          </select>
+          <select id="dobYear"></select>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>💌 Dari siapa?</label>
+        <input type="text" id="senderName" placeholder="Nama kamu" />
+      </div>
+
+      <div class="input-group">
+        <label>📷 Upload foto kamu</label>
+        <input
+          type="file"
+          id="photoInput"
+          accept="image/*"
+          style="font-size: 0.8rem"
+        />
+      </div>
+
+      <button class="btn-submit" onclick="prosesUcapan()">
+        🎁 Buka Ucapan
+      </button>
+    </section>
+
+    <section id="wish-section">
+      <div class="card-left">
+        <h2 id="title-age">Selamat Ulang Tahun<br />Ke-</h2>
+        <div class="inner-cream-card">
+          <div class="fade-in-text">
+            <p id="main-wish-text"></p>
+            <br />
+            <p>
+              Wah, tidak terasa ya! Aku harap harimu dipenuhi dengan
+              kebahagiaan, tawa, dan kue yang enak! 🍰 Semoga di umurmu yang
+              baru ini, kamu semakin bersinar, semakin kuat, dan semua impianmu
+              satu per satu terwujud. Jangan lupa untuk selalu tersenyum karena
+              senyummu itu indah. Terima kasih sudah menjadi orang yang luar
+              biasa. The world is better because you are in it. Have a magical
+              birthday! 🌈
+            </p>
+            <br />
+            <strong id="display-sender"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-right">
+        <div class="photo-header">Your Photo 📷</div>
+        <div class="photo-box">
+          <img id="display-photo" src="" alt="Birthday Photo" />
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Setup Form Data (Tgl & Tahun)
+      const daySelect = document.getElementById("dobDay");
+      const yearSelect = document.getElementById("dobYear");
+      const currYear = new Date().getFullYear();
+
+      for (let i = 1; i <= 31; i++) {
+        let opt = document.createElement("option");
+        opt.value = i;
+        opt.innerHTML = i;
+        daySelect.appendChild(opt);
+      }
+
+      for (let i = currYear; i >= 1970; i--) {
+        let opt = document.createElement("option");
+        opt.value = i;
+        opt.innerHTML = i;
+        yearSelect.appendChild(opt);
+      }
+
+      function hitungUmur(d, m, y) {
+        const today = new Date();
+        const birth = new Date(y, m, d);
+        let age = today.getFullYear() - birth.getFullYear();
+        const mDiff = today.getMonth() - birth.getMonth();
+        if (mDiff < 0 || (mDiff === 0 && today.getDate() < birth.getDate())) {
+          age--;
+        }
+        return age;
+      }
+
+      function prosesUcapan() {
+        const name = document.getElementById("targetName").value;
+        const sender = document.getElementById("senderName").value;
+        const day = document.getElementById("dobDay").value;
+        const month = document.getElementById("dobMonth").value;
+        const year = document.getElementById("dobYear").value;
+        const file = document.getElementById("photoInput").files[0];
+
+        // Validasi
+        if (!name || !sender || !file) {
+          alert("Harap isi semua kolom dan upload foto ya! 😊");
+          return;
+        }
+
+        // Hitung Umur
+        const umur = hitungUmur(day, month, year);
+
+        // Preview Foto
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          document.getElementById("display-photo").src = e.target.result;
+
+          // Transisi Halaman
+          const formSec = document.getElementById("form-section");
+          const wishSec = document.getElementById("wish-section");
+
+          formSec.style.opacity = "0";
+          formSec.style.transform = "translateY(-20px)";
+
+          setTimeout(() => {
+            formSec.style.display = "none";
+            wishSec.style.display = "grid";
+
+            // Isi Data
+            document.getElementById("title-age").innerHTML =
+              `Selamat Ulang Tahun<br>Ke-${umur}`;
+            document.getElementById("main-wish-text").innerText =
+              `Selamat ulang tahun ${name}. Semoga panjang umur, sehat selalu, dan bahagia selalu.`;
+            document.getElementById("display-sender").innerText =
+              `Dari: ${sender}`;
+
+            // Jalankan Animasi
+            setTimeout(() => {
+              wishSec.style.opacity = "1";
+              wishSec.style.transform = "scale(1)";
+              startConfetti();
+            }, 50);
+          }, 600);
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Efek Confetti Sederhana (Tanpa Library)
+      function startConfetti() {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+        const colors = [
+          "#ff9aa2",
+          "#ffb7b2",
+          "#ffdac1",
+          "#e2f0cb",
+          "#b5ead7",
+          "#c7ceea",
+        ];
+
+        for (let i = 0; i < 100; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: Math.random() * 3 + 2,
+            angle: Math.random() * 6,
+          });
+        }
+
+        function draw() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach((p) => {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+
+            p.y += p.speed;
+            p.x += Math.sin(p.angle) * 1;
+            p.angle += 0.05;
+
+            if (p.y > canvas.height) p.y = -20;
+          });
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+    </script>
+  </body>
+</html>
